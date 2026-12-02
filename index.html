@@ -1,0 +1,417 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>湖湘文脉｜船山风骨润潇湘</title>
+<style>
+  * {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: "Microsoft YaHei", SimSun, serif;
+  }
+  html { scroll-behavior: smooth; }
+  body {
+    background-color: #f8f5f0;
+    color: #2c2c2c;
+    line-height: 1.9;
+  }
+  header {
+    min-height: 420px;
+    background: linear-gradient(rgba(0,0,0,0.55), rgba(0,0,0,0.55)),
+      url("https://images.unsplash.com/photo-1441974231531-c6227db76b6e?w=1920&q=80");
+    background-size: cover;
+    background-position: center;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    color: #fff;
+    text-align: center;
+    padding: 40px 20px;
+  }
+  header h1 {
+    font-size: 46px;
+    letter-spacing: 4px;
+    margin-bottom: 14px;
+    text-shadow: 0 2px 8px rgba(0,0,0,0.5);
+  }
+  header p {
+    font-size: 19px;
+    opacity: 0.92;
+    letter-spacing: 1px;
+  }
+  nav {
+    background-color: #6b2c2c;
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.15);
+  }
+  nav ul {
+    max-width: 1200px;
+    margin: 0 auto;
+    display: flex;
+    list-style: none;
+    flex-wrap: wrap;
+    justify-content: center;
+  }
+  nav li a {
+    display: block;
+    padding: 16px 20px;
+    color: #fff;
+    text-decoration: none;
+    font-size: 17px;
+    letter-spacing: 1px;
+    transition: 0.3s;
+  }
+  nav li a:hover { background-color: #843838; }
+
+  .container {
+    max-width: 1100px;
+    margin: 50px auto;
+    padding: 0 24px;
+  }
+  .section-title {
+    text-align: center;
+    font-size: 30px;
+    color: #6b2c2c;
+    margin-bottom: 36px;
+    padding-bottom: 12px;
+    border-bottom: 2px solid #d8c8b8;
+  }
+  .block {
+    background: #fff;
+    padding: 40px;
+    border-radius: 12px;
+    box-shadow: 0 4px 14px rgba(0,0,0,0.08);
+    margin-bottom: 60px;
+  }
+  .block p { margin-bottom: 16px; text-align: justify; }
+  .block h3 {
+    font-size: 22px;
+    color: #6b2c2c;
+    margin: 26px 0 12px;
+  }
+  .block h4 {
+    font-size: 18px;
+    color: #6b2c2c;
+    margin: 20px 0 10px;
+  }
+  .block-img {
+    width: 100%;
+    border-radius: 8px;
+    margin-bottom: 24px;
+    object-fit: cover;
+    aspect-ratio: 16/9;
+    background: #e8e0d5;
+  }
+  .img-caption {
+    text-align: center;
+    font-size: 14px;
+    color: #888;
+    margin-top: -16px;
+    margin-bottom: 24px;
+  }
+  .quote {
+    font-size: 19px;
+    color: #6b2c2c;
+    font-weight: 500;
+    border-left: 4px solid #6b2c2c;
+    margin: 24px 0;
+    background: #f4efe6;
+    padding: 16px 20px;
+    border-radius: 0 8px 8px 0;
+  }
+  .card-wrap {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 32px;
+    margin-bottom: 60px;
+  }
+  .card {
+    background: #fff;
+    border-radius: 12px;
+    overflow: hidden;
+    box-shadow: 0 4px 14px rgba(0,0,0,0.08);
+    display: flex;
+    flex-direction: column;
+  }
+  .card img {
+    width: 100%;
+    aspect-ratio: 4/3;
+    object-fit: cover;
+    transition: 0.4s ease;
+    background: #e8e0d5;
+  }
+  .card:hover img { transform: scale(1.03); }
+  .card-content { padding: 26px; }
+  .card-content h3 {
+    font-size: 24px;
+    color: #6b2c2c;
+    margin-bottom: 14px;
+  }
+  .card-content p { margin-bottom: 12px; text-align: justify; }
+
+  .timeline {
+    position: relative;
+    padding-left: 30px;
+    border-left: 3px solid #d8c8b8;
+    margin: 30px 0;
+  }
+  .timeline-item { margin-bottom: 26px; position: relative; }
+  .timeline-item::before {
+    content: "";
+    position: absolute;
+    left: -39px;
+    top: 6px;
+    width: 14px;
+    height: 14px;
+    background: #6b2c2c;
+    border-radius: 50%;
+    border: 3px solid #f8f5f0;
+  }
+  .timeline-item h4 {
+    color: #6b2c2c;
+    font-size: 18px;
+    margin-bottom: 6px;
+  }
+
+  .spirit-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 20px;
+    margin: 30px 0;
+  }
+  .spirit-item {
+    background: #f4efe6;
+    padding: 24px 18px;
+    border-radius: 10px;
+    text-align: center;
+    transition: 0.3s;
+  }
+  .spirit-item:hover {
+    background: #6b2c2c;
+    color: #fff;
+    transform: translateY(-4px);
+  }
+  .spirit-item h4 {
+    font-size: 20px;
+    margin-bottom: 8px;
+    color: #6b2c2c;
+  }
+  .spirit-item:hover h4 { color: #fff; }
+  .spirit-item p { font-size: 14px; margin: 0; }
+
+  footer {
+    background-color: #332222;
+    color: #ddd;
+    text-align: center;
+    padding: 36px 20px;
+    margin-top: 40px;
+    line-height: 2;
+  }
+  footer p { font-size: 14px; }
+
+  @media (max-width: 768px) {
+    .card-wrap { grid-template-columns: 1fr; }
+    .spirit-grid { grid-template-columns: 1fr 1fr; }
+    header h1 { font-size: 30px; }
+    .block { padding: 24px; }
+    nav li a { padding: 12px 14px; font-size: 15px; }
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <h1>湖湘文脉千古传 · 船山风骨润潇湘</h1>
+  <p>从船山立学、曾国藩践行，读懂纯正湖湘精神</p>
+</header>
+
+<nav>
+  <ul>
+    <li><a href="#intro">湖湘文化总论</a></li>
+    <li><a href="#wang">王船山</a></li>
+    <li><a href="#zeng">曾国藩</a></li>
+    <li><a href="#tongxi">桐溪寺</a></li>
+    <li><a href="#xxcaotang">湘西草堂</a></li>
+    <li><a href="#inherit">文脉传承</a></li>
+    <li><a href="#summary">主题升华</a></li>
+  </ul>
+</nav>
+
+<div class="container">
+
+  <!-- 板块1 湖湘文化总论 -->
+  <section id="intro" class="block">
+    <h2 class="section-title">湖湘文化总论</h2>
+
+    <img class="block-img" src="岳麓书院.jpg" alt="岳麓书院">
+    <p class="img-caption">岳麓书院——湖湘学派的重要讲学之地</p>
+
+    <p>湖湘文化是中华优秀传统文化的重要分支，根植于先秦楚文化，在两宋时期成型，于晚清达到鼎盛。它既有楚人浪漫瑰丽的想象，又有理学家的思辨严谨，更有近代湘人经世致用的实干气质。其核心精神可概括为：<strong>心忧天下、敢为人先、经世致用、坚韧求实</strong>。</p>
+    <p>所谓“湖湘”，指的是洞庭湖与湘江流域这片土地。这里自古水网密布、山川纵横，既有鱼米之乡的富庶，也有蛮荒之地的艰辛。特殊的地理环境，塑造了湘人既务实又倔强、既深沉又血性的性格。屈原行吟沅湘，留下“路漫漫其修远兮，吾将上下而求索”的千古绝唱，为湖湘文化注入最早的忧患意识与浪漫精神。</p>
+    <p>两宋时期，理学兴起，周敦颐在湖南道州开山立派，以《太极图说》《通书》奠定理学根基，被尊为“理学开山”。此后，胡宏、张栻在岳麓书院讲学，形成“湖湘学派”，主张“知行并发”“经世致用”，反对空谈心性，为湖湘文化确立了重实践、重躬行的学术品格。</p>
+    <p>到了明末清初，王船山集湖湘学之大成，以“六经责我开生面”的气魄，构建起庞大的实学体系。晚清时期，曾国藩、左宗棠、彭玉麟等一批湘人登上历史舞台，将湖湘实学付诸实践，挽救危局，使湖湘文化达到鼎盛。可以说，湖湘文化不是书斋里的空论，而是流淌在湘人血脉中、落实在行动上的精神力量。</p>
+
+    <div class="spirit-grid">
+      <div class="spirit-item"><h4>心忧天下</h4><p>以家国为念</p></div>
+      <div class="spirit-item"><h4>敢为人先</h4><p>开风气之先</p></div>
+      <div class="spirit-item"><h4>经世致用</h4><p>学问务实效</p></div>
+      <div class="spirit-item"><h4>坚韧求实</h4><p>拙诚不取巧</p></div>
+    </div>
+
+    <h3>湖湘文化的历史脉络</h3>
+    <div class="timeline">
+      <div class="timeline-item">
+        <h4>先秦 · 楚文化滥觞</h4>
+        <p>屈原流放沅湘，以《离骚》《九歌》开创楚辞传统，为湖湘文化注入忧国忧民与浪漫想象的精神底色。</p>
+      </div>
+      <div class="timeline-item">
+        <h4>两宋 · 理学成型</h4>
+        <p>周敦颐开理学先河，胡宏、张栻在岳麓书院讲学，形成湖湘学派，确立经世致用的学术方向。</p>
+      </div>
+      <div class="timeline-item">
+        <h4>明末清初 · 船山集大成</h4>
+        <p>王船山隐居著书四十余年，批判空谈、倡导实学，构建起湖湘实学的理论体系。</p>
+      </div>
+      <div class="timeline-item">
+        <h4>晚清 · 湘人崛起</h4>
+        <p>曾国藩刊刻《船山遗书》，左宗棠、彭玉麟等躬身实践，湖湘文化达到鼎盛，深刻影响近代中国。</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- 板块2 人物卡片 -->
+  <div class="card-wrap">
+    <section id="wang" class="card">
+      <img src="王船山.jpg" alt="王船山画像">
+      <div class="card-content">
+        <h3>王船山｜明末清初大儒</h3>
+        <p>王夫之，字而农，号姜斋，世人尊称船山先生，湖南衡阳人，是明末清初伟大的思想家、史学家、哲学家，也是湖湘学派的集大成者。生于乱世，历经明朝覆灭、战火流离，一生坚守华夏气节，终生不愿入仕清廷。</p>
+        <p>青年时期，他曾与好友在衡山举兵抗清，失败后辗转流亡于湘南、粤北一带，甚至一度投奔南明永历政权。然而南明内部倾轧、腐败丛生，让他深感失望。中年以后，眼见复国无望，遂退隐山林，专心著述，自号“姜斋”，以明遗民之身守护心中的华夏正统。</p>
+        <p>晚年隐居湘西草堂，在艰苦清贫的环境中坚持治学四十余年，留下数百卷皇皇巨著，涵盖哲学、史学、经学、文学、天文、历算诸多领域。他批判宋明理学中空谈心性的弊病，提出“理在气中”“道器合一”的唯物思想，主张一切道理都源于客观现实，理不能脱离气而独立存在。</p>
+        <p>他博览经史，考究历代王朝兴衰得失，以史为鉴，倡导知行合一，学问必须服务于世。他提出“六经责我开生面，七尺从天乞活埋”，表明自己要以毕生精力重新诠释经典、开创学术新局的决心。由此奠定湖湘实学的理论根基。</p>
+        <p>他的思想在生前难以传播，文稿藏于深山，静静等待后世发掘。直到晚清，曾国藩等人发现其价值，整理刊刻《船山遗书》，船山学说才重见天日，深刻影响了左宗棠、彭玉麟、谭嗣同、黄兴等一众湖湘士人。</p>
+        <div class="quote">“身之所历，目之所见，是铁门限。”——王船山</div>
+        <div class="quote">“六经责我开生面，七尺从天乞活埋。”——王船山</div>
+      </div>
+    </section>
+
+    <section id="zeng" class="card">
+      <img src="曾国潘.jpg" alt="曾国藩画像">
+      <div class="card-content">
+        <h3>曾国藩｜晚清中兴名臣</h3>
+        <p>曾国藩，字伯涵，号涤生，湖南湘乡人，晚清著名政治家、军事家、文学家，是近代湖湘精神最重要的践行者与传播者。出身普通耕读家庭，凭借持续不断的自我修身，一步步走上历史舞台。</p>
+        <p>他一生崇尚“拙诚”，不追求机巧浮华，讲究踏实苦干、躬身入局。他给自己立下“日课十二条”，包括主敬、静坐、早起、读书不二、读史、谨言、养气、保身、日知所亡、月无忘所能、作字、夜不出门，数十年如一日坚持自省，堪称传统士人修身自律的典范。</p>
+        <p>他治军、理政、治学、治家一体并行。组建湘军，以“扎硬寨、打死仗”的笨功夫，历经十余年苦战，挽救晚清危局；同时大力复兴文教，重视典籍整理，倡导务实学风。他留下的《曾国藩家书》，字字恳切，谈修身、谈治学、谈用人、谈持家，影响了一代又一代中国人。</p>
+        <p>在研读古籍时，他读到船山遗作，深受震撼，认定船山学说正是挽救时代虚浮风气的良方。他不仅自身学习船山实学，更耗费巨大人力物力，组织幕僚搜集、校勘、刊刻《船山遗书》，让埋没两百年的船山思想重见天日。</p>
+        <p>经他大力推广，船山学说滋养了左宗棠、彭玉麟、谭嗣同、黄兴等大批近代湖湘英才，深刻塑造了近代湖南的精神气质。可以说，没有曾国藩，就没有船山思想的广泛传播；没有船山思想，也就没有曾国藩那一代湘人的精神底气。</p>
+        <div class="quote">“不为圣贤，便为禽兽；莫问收获，但问耕耘。”——曾国藩</div>
+        <div class="quote">“天下事，在局外呐喊议论，总是无益，必须躬身入局，挺膺负责，乃有成事之可冀。”——曾国藩</div>
+      </div>
+    </section>
+  </div>
+
+  <!-- 板块3 桐溪寺 -->
+  <section id="tongxi" class="block">
+    <h2 class="section-title">桐溪古刹｜曾国藩与桐溪寺的文脉渊源</h2>
+
+   <img class="block-img" src="桐.jpg" alt="桐溪寺">
+    <p class="img-caption">桐溪寺——千年古刹，曾国藩静修悟道之地</p>
+
+    <p>桐溪寺坐落于湘潭，是一座千年古刹，山林清幽，禅意浓厚。寺院依山而建，古木参天，溪流环绕，晨钟暮鼓回荡山谷，自古便是文人静修、僧侣参禅的清静之地。</p>
+    <p>曾国藩青年至中年时期，曾多次到访桐溪寺，在此静心读书、沉思自省。彼时他正处在修身立志、反复磨砺心性的阶段，科举之路并不顺遂，屡试屡挫，内心常有焦躁与迷茫。古寺清净淡泊的环境，让他得以沉淀内心，参悟修身处世之道。</p>
+    <p>寺中青灯古卷、松风溪声，与他“主敬、静坐、读书不二”的修身日课相互呼应。他在此读书、抄经、静思，把外界的纷扰暂时放下，专注于内心的打磨。桐溪寺的沉静氛围，滋养了他沉稳内敛、拙诚自持的品格，是曾国藩修身悟道的一处重要场所。</p>
+    <p>后来他统兵作战、身居高位，仍常以“静”字自勉，主张“静能生明”，遇事不慌、处变不惊。这份定力，某种程度上正是青年时期在桐溪寺这样的清静之地养成的。</p>
+    <p>后世回望，桐溪寺不仅是一座古刹，更是湖湘士人“静以修身、俭以养德”精神的象征。它见证了曾国藩由一介书生，成长为中兴名臣的心路历程，也为湖湘文脉添上一笔禅意与静气。</p>
+
+    <h3>桐溪寺与湖湘士人的精神联结</h3>
+    <p>湖湘士人向来重视“静”与“敬”的功夫。周敦颐主“主静”，王船山讲“持志”，曾国藩倡“主敬静坐”，一脉相承。桐溪寺作为一处实体的清修之地，恰好为这种精神提供了落脚的场所。</p>
+    <p>在这里，读书不只是求取功名的手段，更是修身养性、磨砺心志的过程。古寺的钟声、溪水的流淌、山林的寂静，共同构成一种让人内省的氛围，提醒来者：成大事者，先要沉得住气、守得住心。</p>
+    <div class="quote">“静能生明，俭以养廉。”——曾国藩修身格言</div>
+  </section>
+
+  <!-- 板块4 湘西草堂 -->
+  <section id="xxcaotang" class="block">
+    <h2 class="section-title">湘西草堂｜船山隐世著书之地</h2>
+
+    <img class="block-img" src="湘西草堂.jpg" alt="湘西草堂">
+    <p class="img-caption">湘西草堂——王船山晚年隐居著书之地</p>
+
+    <p>湘西草堂是王船山晚年隐居之所，位于湖南衡阳曲兰镇，深藏山野，环境僻静。明亡之后，王船山不愿屈从新朝，拒绝出仕，选择隐居于此，自号“姜斋”，以明遗民之身守护心中的华夏正统。</p>
+    <p>草堂条件极为艰苦，他常以纸伞、木屐相伴。雨天足踏木屐、头撑纸伞出门，旁人问其故，他答：“头不顶清朝天，脚不踏清朝地。”这份气节，与他的学问一样，成为湖湘风骨的源头。</p>
+    <p>在草堂四十余年岁月里，王船山潜心著述，批注经史，构建船山实学体系。他反思历代兴亡得失，写下数百万字著作，涵盖《读通鉴论》《宋论》《周易外传》《尚书引义》《张子正蒙注》等，在山林之中默默守护华夏文脉，埋下近代思想觉醒的火种。</p>
+    <p>他的学问不是闭门造车，而是带着强烈的现实关怀。他研究历史，是为了找出王朝兴衰的规律；他批判理学，是为了纠正空谈误国的风气；他倡导实学，是希望后世士人能够真正肩负起家国责任。湘西草堂，便是湖湘实学诞生之地。</p>
+    <p>它不只是一处旧居，更是一座精神坐标，提醒后人：真正的学问，往往诞生于寂寞与坚守之中；真正的气节，往往体现在最艰难的处境里。</p>
+
+    <div class="timeline">
+      <div class="timeline-item">
+        <h4>青年 · 举兵抗清</h4>
+        <p>明亡之际，王船山在衡山举兵抗清，失败后流亡各地，始终不改气节。</p>
+      </div>
+      <div class="timeline-item">
+        <h4>中年 · 退隐著述</h4>
+        <p>复国无望后，他退居湘西草堂，专心治学，批注经史，构建实学体系。</p>
+      </div>
+      <div class="timeline-item">
+        <h4>晚年 · 埋首深山</h4>
+        <p>四十余年笔耕不辍，留下数百万字著作，生前大多未能刊行，默默等待后世发掘。</p>
+      </div>
+      <div class="timeline-item">
+        <h4>身后 · 百年回响</h4>
+        <p>文稿藏于深山，直至晚清被曾国藩等人发掘刊刻，思想重见天日，影响深远。</p>
+      </div>
+    </div>
+
+    <h3>湘西草堂的精神象征</h3>
+    <p>湘西草堂之所以成为湖湘文化的地标，不仅因为它是王船山著书之地，更因为它象征着一种“穷且益坚、不坠青云之志”的精神。在这里，学问与气节合一，个人命运与家国兴亡相通。</p>
+    <p>后世湘人到此凭吊，往往不仅是在追慕一位大儒，更是在寻找一种面对困境时的精神力量。这种力量，正是湖湘文化历经千年而不衰的根本原因。</p>
+  </section>
+
+  <!-- 板块5 船山文化传承 -->
+  <section id="inherit" class="block">
+    <h2 class="section-title">一脉相承：船山学说成就近代湖湘风骨</h2>
+
+    <img class="block-img" src="突突突.jpg" alt="船山遗书">
+    <p class="img-caption">《船山遗书》——曾国藩主持刊刻，让船山学说传遍天下</p>
+
+    <p>王船山与曾国藩相隔两百年，未曾相见，但文脉一脉相连。王船山的著作长期散佚山林，少有人知晓。曾国藩发现船山思想价值后，组织幕僚搜集、校勘，主持刊刻《船山遗书》，让沉寂百年的船山学说传遍天下。</p>
+    <p>王船山构建理论根基，倡导经世致用，反对空谈；曾国藩将这套思想落地践行，躬身入局、实干担当。二人一立学、一践行，共同塑造了近代湖湘精神体系。</p>
+    <p>此后，谭嗣同以船山“道器合一”思想为变法张目，投身维新，慷慨就义；黄兴、蔡锷以湖湘血性投身革命，推翻帝制，捍卫共和；毛泽东青年时亦深受船山实学影响，重视调查研究、实事求是。一条从湘西草堂出发的思想脉络，贯穿了整个中国近代史。</p>
+    <p>可以说，船山思想是种子，曾国藩是播种者，而近代无数湘人英才，则是这片土地上生长出的参天大树。湖湘文化之所以能在近代中国大放异彩，正是因为有这样一条清晰而坚韧的文脉传承。</p>
+
+    <h3>船山思想的核心主张</h3>
+    <p><strong>其一，理在气中。</strong>反对理先气后的空谈，认为道理存在于具体事物之中，必须从实际出发去认识世界。</p>
+    <p><strong>其二，道器合一。</strong>道不能脱离器而独立存在，抽象的原则必须落实到具体的事务上，这与经世致用一脉相承。</p>
+    <p><strong>其三，知行合一。</strong>知与行不可分割，真正的知识必须能够指导实践，否则只是空谈。</p>
+    <p><strong>其四，以史为鉴。</strong>研究历史不是为了考据而考据，而是为了找出兴衰规律，服务现实。</p>
+
+    <div class="quote">天下事，在局外呐喊议论，总是无益，必须躬身入局，挺膺负责，乃有成事之可冀。——曾国藩</div>
+  </section>
+
+  <!-- 板块6 主题升华 -->
+  <section id="summary" class="block">
+    <h2 class="section-title">湖湘文化主题总结升华</h2>
+
+    <img class="block-img" src="突突突1.jpg" alt="湖湘山水">
+    <p class="img-caption">湖湘山水——文脉绵延千年的精神故土</p>
+
+    <p>王船山，为湖湘立心、为后世立学；曾国藩，让实学落地、使文脉传扬。一隐一显，一立一行，共同构成湖湘文化最坚实的精神骨架。</p>
+    <p>湖湘文化绵延千年的生命力，正是源于一代代湘人坚守风骨、崇尚实学、心怀家国、敢于担当。从屈原的忧患，到周敦颐的思辨；从船山的著述，到曾国藩的践行；从谭嗣同的牺牲，到黄兴的奋斗，湖湘精神始终与家国命运紧紧相连。</p>
+    <p>从湘西草堂的笔墨，到桐溪古寺的静思，船山思想跨越百年，化作实干担当的湖湘精神，代代相传。它告诉我们：真正的文化，不是陈列在博物馆里的古董，而是活在人们行动中的力量。</p>
+    <p>今天回望这段文脉，不只是追慕先贤，更是提醒自己：无论时代如何变化，脚踏实地、躬身入局、心忧天下，永远是不过时的品格。湖湘文化留给我们的，不只是历史，更是一种做人做事的态度。</p>
+    <div class="quote">为天地立心，为生民立命，为往圣继绝学，为万世开太平。——张载（湖湘士人共同的精神追求）</div>
+  </section>
+
+</div>
+
+<footer>
+  <p>湖湘文化宣传网页｜船山故里文脉传承</p>
+  <p>心忧天下 · 敢为人先 · 经世致用 · 坚韧求实</p>
+</footer>
+
+</body>
+</html>
